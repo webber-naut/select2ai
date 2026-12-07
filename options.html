@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Select to AI — Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #1e1f22;
+      color: #e8e8ea;
+      margin: 0;
+      padding: 16px;
+      width: 320px;
+    }
+    h1 { font-size: 14px; margin: 0 0 12px; }
+    label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #9a9ba0; display: block; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      background: #141518;
+      color: #e8e8ea;
+      border: 1px solid #35363b;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    input:focus { outline: none; border-color: #5a7dff; }
+    button {
+      background: #5a7dff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+      width: 100%;
+    }
+    button:hover { background: #6d8bff; }
+    .hint { font-size: 11px; color: #9a9ba0; margin-top: 4px; margin-bottom: 12px; line-height: 1.4; }
+    .saved { font-size: 11px; color: #5ec26a; margin-top: 8px; min-height: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Select to AI — LM Studio Settings</h1>
+
+  <label for="endpoint">Endpoint URL</label>
+  <input id="endpoint" type="text" placeholder="http://localhost:1234/v1/chat/completions" />
+  <div class="hint">Start the local server in LM Studio (Developer tab) and paste its chat completions URL here.</div>
+
+  <label for="model">Model name</label>
+  <input id="model" type="text" placeholder="local-model" />
+  <div class="hint">The model identifier as shown/loaded in LM Studio. Leave the default if unsure.</div>
+
+  <label for="temperature">Temperature</label>
+  <input id="temperature" type="number" step="0.1" min="0" max="2" placeholder="0.7" />
+
+  <button id="saveBtn">Save</button>
+  <div class="saved" id="savedMsg"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
